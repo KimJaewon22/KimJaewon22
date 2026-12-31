@@ -1,6 +1,6 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="banner-dark.png">
-  <img src="banner-light.png" alt="김재원. 미디어학, 소프트웨어 융합전공. 미디어를 읽는 눈으로, AI 에이전트를 만듭니다">
+  <source media="(prefers-color-scheme: dark)" srcset="intro-dark.png">
+  <img src="intro-light.png" alt="김재원. 미디어학, 소프트웨어 융합전공. 미디어를 읽는 눈으로, AI 에이전트를 만듭니다">
 </picture>
 
 같은 사실도 어떻게 전하느냐에 따라 다르게 읽힙니다. 그래서 답이 맞는지뿐 아니라, 읽는 사람이 어떻게 받아들일지까지 살핍니다. 틀리면 안 되는 금액과 날짜는 코드로 계산합니다.
