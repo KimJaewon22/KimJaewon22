@@ -44,8 +44,8 @@
 
 ## 코드에서 확인할 수 있는 것
 
-- **오류를 테스트로 남긴 기록:** [시험용 도구가 다시 노출되면 실패하는 테스트](https://github.com/KimJaewon22/waitline/blob/main/tests/test_builder_tools_list.py)
-- **나쁜 결과까지 적은 평가:** [환불지기 평가 기록](https://github.com/KimJaewon22/refund-keeper/blob/main/docs/evaluation.md)
+- **배포 전 자동 점검:** [시험용 도구 노출을 막는 테스트](https://github.com/KimJaewon22/waitline/blob/main/tests/test_builder_tools_list.py)
+- **성능 평가:** [환불지기 평가 기록](https://github.com/KimJaewon22/refund-keeper/blob/main/docs/evaluation.md)
 - **구조를 비교한 실험:** [단일 호출과 멀티에이전트 비교](https://github.com/KimJaewon22/media-paper-review/blob/main/docs/results/dev.md)
 
 ## 수상·연구·자격
