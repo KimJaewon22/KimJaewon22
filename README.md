@@ -1,9 +1,11 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="intro-dark.png">
-  <img src="intro-light.png" alt="김재원. 미디어학, 소프트웨어 융합전공. 미디어를 읽는 눈으로, AI 에이전트를 만듭니다">
+  <source media="(prefers-color-scheme: dark)" srcset="hero-dark.png">
+  <img src="hero-light.png" alt="김재원. 미디어학, 소프트웨어 융합전공. 미디어를 읽는 눈으로, AI 에이전트를 만듭니다">
 </picture>
 
-같은 사실도 어떻게 전하느냐에 따라 다르게 읽힙니다. 그래서 답이 맞는지뿐 아니라, 읽는 사람이 어떻게 받아들일지까지 살핍니다. 틀리면 안 되는 금액과 날짜는 코드로 계산합니다.
+같은 사실도 어떻게 전하느냐에 따라 다르게 읽힙니다. 그래서 답이 맞는지뿐 아니라, 읽는 사람이 어떻게 받아들일지까지 살핍니다. 문서를 읽고 해석하는 일은 LLM에, 틀리면 안 되는 금액과 기한 계산은 코드에 맡깁니다.
+
+`Python` `LangGraph` `RAG` `MCP` `FastAPI` `pytest`
 
 ## 대표 프로젝트
 
@@ -14,7 +16,8 @@
 <h3><a href="https://github.com/KimJaewon22/refund-keeper">환불지기</a></h3>
 <b>개인 · 2026.11–12</b>
 <p>계약서와 영수증은 AI가 읽고, 환급액은 코드가 계산합니다.</p>
-<p>가상 사례 90회 실행 중 되물어야 할 때 금액을 확정한 6회를 찾아 고쳤습니다. 이후 새로 만든 30건에서는 틀린 확정이 없었습니다.</p>
+<p>가상 사례 90회 실행 중 되물어야 할 때 금액을 확정한 6회를 찾아 고쳤습니다. 이후 새로 만든 30건에서는 계산할 10건을 모두 맞혔고, 틀린 확정은 없었습니다.</p>
+<code>LangGraph</code> <code>FastAPI</code> <code>OCR</code>
 </td>
 <td width="50%" valign="top">
 <a href="https://github.com/KimJaewon22/waitline"><img src="card-mirumseon.png" alt="가상 예약 사례. 12월 10일 18시 전에 취소하면 0원, 내일 취소하면 30,000원"></a>
@@ -22,6 +25,7 @@
 <b>4인 팀 팀장 · 2026.11–12</b>
 <p>일행의 답을 언제까지 기다려도 되는지 예약 기한으로 계산해 알려 줍니다.</p>
 <p>기한·비용 계산과 팀 공통 데이터 형식을 맡았습니다. 안전성 검수에서 반려된 원인을 고쳐 같은 날 승인받았습니다.</p>
+<code>MCP</code> <code>FastAPI</code> <code>GitHub Actions</code>
 </td>
 </tr>
 <tr>
@@ -31,6 +35,7 @@
 <b>5인 팀 · 2026.04–06 · 팀 최우수상</b>
 <p>실손의료보험 약관 초안을 만들고 규정 위반을 찾습니다.</p>
 <p>규정 검증과 총괄 에이전트를 맡았습니다. 기준이 분명한 항목은 규칙으로, 모호한 표현은 LLM으로 확인합니다.</p>
+<code>LangGraph</code> <code>RAG</code> <code>asyncio</code>
 </td>
 <td width="50%" valign="top">
 <a href="https://github.com/KimJaewon22/media-paper-review"><img src="card-paper.png" alt="논문에 넣어 둔 오류 18개 중 AI 한 번 호출은 9개, 멀티에이전트는 7개를 찾음. 멀티에이전트의 비용은 약 3배"></a>
@@ -38,20 +43,24 @@
 <b>개인 · 2026.12</b>
 <p>투고 전 논문에서 고칠 곳과 근거 문장을 함께 보여 줍니다.</p>
 <p>두 구조를 직접 비교해, 비용은 약 3배인데 더 적게 찾은 멀티에이전트를 기본값에서 뺐습니다.</p>
+<code>LangGraph</code> <code>BM25 + BGE-M3</code> <code>FastAPI</code>
 </td>
 </tr>
 </table>
 
-## 코드에서 확인할 수 있는 것
+## 직접 구현하고 결정한 것
 
-- **배포 전 자동 점검:** [시험용 도구 노출을 막는 테스트](https://github.com/KimJaewon22/waitline/blob/main/tests/test_builder_tools_list.py)
-- **성능 평가:** [환불지기 평가 기록](https://github.com/KimJaewon22/refund-keeper/blob/main/docs/evaluation.md)
-- **구조를 비교한 실험:** [단일 호출과 멀티에이전트 비교](https://github.com/KimJaewon22/media-paper-review/blob/main/docs/results/dev.md)
+- **PoCaT:** [규정 탐지기 5개를 동시에 실행하도록 바꾼 커밋](https://github.com/rlaghwo730/PoCat-project/commit/713b2dfe9185fd77e6b7a5326dc5d75c20017fe8)
+- **미룸선:** [기한·비용 계산 구현](https://github.com/KimJaewon22/waitline/pull/3), [안전성 검수 반려 대응](https://github.com/KimJaewon22/waitline/pull/21)
+- **환불지기:** [작업 흐름 구현](https://github.com/KimJaewon22/refund-keeper/blob/main/src/refundkeeper/graph/build.py), [평가 기록](https://github.com/KimJaewon22/refund-keeper/blob/main/docs/evaluation.md)
+- **media-paper-review:** [단일 호출과 멀티에이전트 비교](https://github.com/KimJaewon22/media-paper-review/blob/main/docs/results/dev.md)
+
+구현과 코드 검토에는 Claude Code와 Codex를 활용합니다. 무엇을 넣고 뺄지는 테스트와 평가 결과를 보고 직접 정합니다.
 
 ## 수상·연구·자격
 
-- **수상:** PoCaT 팀 최우수상
-- **연구:** 한국광고학회·한국광고홍보학회 공동 심포지엄 논문 제1저자 (2026.06, 3인 팀). 보도준칙 전후의 기사 467건을 비교
+- **수상:** PoCaT 팀 최우수상 (Finance Track, AI빅데이터분석학회, 2026)
+- **연구:** 「자살예방 보도준칙 4.0 도입 전후 한국 언론 자살보도 언어의 변화: 공익 커뮤니케이션 메시지 침투 관점의 텍스트 마이닝 분석」<br>한국광고학회·한국광고홍보학회 공동 심포지엄 (2026.06), 3인 팀 제1저자
 - **자격:** ADsP, SQLD
 
 ## 사용하는 기술
@@ -59,4 +68,7 @@
 - **AI 서비스:** LangGraph, MCP, RAG(BM25 + 임베딩 결합 검색)
 - **개발·테스트:** Python, FastAPI, pytest, GitHub Actions
 - **데이터 분석:** SQL, pandas, scikit-learn, Kiwi(한국어 형태소 분석)
-- **AI 개발 도구:** Claude Code로 구현하고 Codex로 검토
+
+## 연락처
+
+[hatee5503@naver.com](mailto:hatee5503@naver.com)
